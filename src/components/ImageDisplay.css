@@ -1,0 +1,162 @@
+.image-display {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image-display.pulse .image-container {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.image-display.pulse-alt .image-container {
+  animation: pulse-glow-alt 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes pulse-glow-alt {
+  0%, 100% {
+    box-shadow: 0 10px 30px rgba(118, 75, 162, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 15px 40px rgba(118, 75, 162, 0.6);
+    transform: scale(1.02);
+  }
+}
+
+.image-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  z-index: 1;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 10px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.conversation-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.conversation-image.loaded {
+  opacity: 1;
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 24px;
+  animation: float 3s ease-in-out infinite;
+  opacity: 0.8;
+}
+
+.sparkle:nth-child(1) {
+  top: 20%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.sparkle.delay-1 {
+  top: 60%;
+  right: 20%;
+  animation-delay: 1s;
+}
+
+.sparkle.delay-2 {
+  bottom: 30%;
+  left: 50%;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+.image-controls {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.image-url-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.image-url-input {
+  padding: 10px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+.image-url-input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.image-url-input:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
